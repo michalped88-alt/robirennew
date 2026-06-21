@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --page-bg: #FAF9F6;
+  }
+
+  html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans text-graphite-800 antialiased;
+    background-color: var(--page-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(242, 101, 34, 0.12);
+    color: #1A1A1A;
+  }
+}
+
+@layer components {
+  .form-input {
+    @apply w-full px-4 py-3 bg-white border border-graphite-200 rounded-xl text-sm text-graphite-800 placeholder:text-graphite-300 focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/10 transition-all duration-200;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+  .form-input:focus {
+    box-shadow: 0 0 0 3px rgba(242,101,34,0.08), 0 2px 8px rgba(242,101,34,0.04);
+  }
+
+  .card-elevated {
+    @apply bg-white border border-graphite-100/80 rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.04),0_4px_12px_rgba(0,0,0,0.02)] hover:shadow-[0_2px_8px_rgba(0,0,0,0.06),0_8px_24px_rgba(0,0,0,0.03)] transition-shadow duration-300;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
